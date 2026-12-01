@@ -1,0 +1,218 @@
+/* ============================================
+   Deep Ocean Theme — styles.css
+   Abyssal palette, bioluminescent accents,
+   terminal aesthetic, kelp corner fronds
+   ============================================ */
+
+/* ---------- Design Tokens ---------- */
+:root {
+  /* Palette */
+  --abyss: #04141f;             /* midnight abyss */
+  --deep-navy: #071c2d;         /* deep trench navy */
+  --deep-water: #0b3954;        /* deep sea blue */
+  --ocean-mid: #1a5f7a;         /* dim teal water */
+  --glow-teal: #2dd4bf;         /* bioluminescent teal */
+  --glow-cyan: #67e8f9;         /* electric cyan */
+  --ocean-foam: #a8dadc;        /* muted sea foam */
+  --bioluminescent: #7c83fd;    /* violet glow accent */
+  --ocean-text: #d7eff5;        /* pale mist text */
+  --ocean-text-muted: #7fa8b8;
+
+  /* Derived */
+  --bg: var(--abyss);
+  --surface: #0a2537;
+  --primary: var(--glow-teal);
+  --accent: var(--bioluminescent);
+
+  --shadow-card: 0 4px 18px rgba(0, 0, 0, 0.55);
+  --radius: 12px;
+  --transition: 0.25s ease;
+}
+
+/* ---------- Base ---------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Courier New", "JetBrains Mono", monospace;
+  color: var(--ocean-text);
+  background: linear-gradient(180deg, var(--deep-navy) 0%, var(--deep-water) 60%, var(--ocean-mid) 140%);
+  background-attachment: fixed;
+  min-height: 100vh;
+  line-height: 1.6;
+}
+
+h1, h2, h3 {
+  color: var(--ocean-foam);
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+a {
+  color: var(--glow-teal);
+  text-decoration: none;
+  transition: color var(--transition);
+}
+
+a:hover {
+  color: var(--glow-cyan);
+  text-decoration: underline;
+}
+
+hr {
+  border: none;
+  border-top: 1px dashed rgba(168, 218, 220, 0.25);
+  margin: 1.5rem 0;
+}
+
+/* ---------- Ambient Glow Layer ---------- */
+.ambient-glow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse 60% 40% at 70% 80%, rgba(124, 131, 253, 0.09), transparent),
+    radial-gradient(ellipse 50% 35% at 25% 60%, rgba(45, 212, 191, 0.07), transparent);
+}
+
+/* ---------- Shell (terminal window) ---------- */
+.shell {
+  max-width: 720px;
+  margin: 4rem auto;
+  padding: 2.5rem 2.5rem 1.5rem;
+  background: rgba(10, 37, 55, 0.85);
+  border: 1px solid rgba(45, 212, 191, 0.25);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card), 0 0 24px rgba(45, 212, 191, 0.06);
+  backdrop-filter: blur(3px);
+}
+
+/* ---------- Terminal prompt & cursor ---------- */
+.prompt {
+  color: var(--glow-cyan);
+  text-shadow: 0 0 8px rgba(103, 232, 249, 0.4);
+}
+
+.cursor {
+  display: inline-block;
+  width: 0.6em;
+  height: 1.1em;
+  background: var(--glow-teal);
+  vertical-align: text-bottom;
+  box-shadow: 0 0 8px rgba(45, 212, 191, 0.6);
+  animation: blink 1.1s steps(1) infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+/* ---------- Index list ---------- */
+.index-list {
+  list-style: none;
+}
+
+.index-list li {
+  padding-left: 1.2em;
+  text-indent: -1.2em;
+  margin: 0.5rem 0;
+}
+
+.index-list li::before {
+  content: "→ ";
+  color: var(--accent);
+}
+
+/* ---------- Kelp Corner Fronds ---------- */
+.kelp {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  width: 120px;
+  pointer-events: none;
+  z-index: -1;
+  opacity: 0.5;
+}
+
+.kelp span {
+  position: absolute;
+  bottom: -20px;
+  width: 8px;
+  border-radius: 4px;
+  background: linear-gradient(180deg, transparent 0%, var(--ocean-mid) 30%, #14524a 100%);
+  transform-origin: bottom center;
+  animation: sway 6s ease-in-out infinite;
+  box-shadow: 0 0 10px rgba(45, 212, 191, 0.15);
+}
+
+.kelp span:nth-child(1) {
+  height: 180px;
+  left: 20px;
+  animation-delay: 0s;
+}
+
+.kelp span:nth-child(2) {
+  height: 260px;
+  left: 55px;
+  animation-delay: 1.4s;
+}
+
+.kelp span:nth-child(3) {
+  height: 130px;
+  left: 90px;
+  animation-delay: 2.8s;
+}
+
+/* Bottom corners grow upward instead */
+.kelp.bl span,
+.kelp.br span {
+  top: -20px;
+  bottom: auto;
+  transform-origin: top center;
+}
+
+.kelp.tl { left: 0; }
+.kelp.tr { right: 0; }
+.kelp.bl { left: 0; }
+.kelp.br { right: 0; }
+
+@keyframes sway {
+  0%, 100% { transform: rotate(-4deg); }
+  50%      { transform: rotate(5deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kelp span,
+  .cursor {
+    animation: none;
+  }
+}
+
+/* ---------- Footer ---------- */
+footer {
+  margin-top: 2.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(45, 212, 191, 0.2);
+  color: var(--ocean-text-muted);
+  font-size: 0.9rem;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 768px) {
+  .shell {
+    margin: 2rem 1rem;
+    padding: 1.5rem 1.25rem;
+  }
+
+  .kelp {
+    width: 60px;
+  }
+
+  .kelp span:nth-child(3) {
+    display: none;
+  }
+}
