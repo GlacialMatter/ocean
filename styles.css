@@ -345,4 +345,24 @@ footer pre {
     transition: none;
   }
 }
+html {
+  scroll-behavior: auto;
+}
+
+@media (max-width: 768px) {
+  .shell {
+    backdrop-filter: none;
+  }
+<!--
+  .kelp span {
+    animation: none;
+  }
+-->
+}
+
+@media (max-width: 480px) {
+  .kelp {
+    display: none;
+  }
+}
 
